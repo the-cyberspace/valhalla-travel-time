@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag matches the manifest version
+        run: |
+          version=$(jq -r .version custom_components/valhalla_travel_time/manifest.json)
+          test "v${version}" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != manifest ${version}"; exit 1; }
+          python3 scripts/privacy_check.py
+      - name: Zip the integration
+        working-directory: custom_components/valhalla_travel_time
+        run: zip -r "${GITHUB_WORKSPACE}/valhalla_travel_time.zip" . -x '__pycache__/*'
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## "v" " {f=1; next} /^## / {f=0} f' CHANGELOG.md)
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" valhalla_travel_time.zip --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" valhalla_travel_time.zip --title "${GITHUB_REF_NAME}" --notes "${notes}"
+          fi

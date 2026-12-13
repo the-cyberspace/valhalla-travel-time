@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- route between two points with a clock: own design, MIT -->
+  <path d="M60 196 C 60 140, 196 150, 196 92" fill="none" stroke="#2f7dd1" stroke-width="16" stroke-linecap="round" stroke-dasharray="2 30"/>
+  <circle cx="60" cy="200" r="26" fill="#2f7dd1"/>
+  <circle cx="60" cy="200" r="10" fill="#ffffff"/>
+  <path d="M196 132 C 196 132, 156 92, 156 64 a40 40 0 0 1 80 0 C 236 92, 196 132, 196 132 Z" fill="#e8453c"/>
+  <circle cx="196" cy="64" r="26" fill="#ffffff"/>
+  <path d="M196 48 V 64 L 207 72" fill="none" stroke="#e8453c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

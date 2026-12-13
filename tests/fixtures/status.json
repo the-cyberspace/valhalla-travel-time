@@ -1,0 +1,10 @@
+{
+ "version": "3.9.3",
+ "tileset_last_modified": 1796232290,
+ "available_actions": [
+  "route",
+  "locate",
+  "sources_to_targets",
+  "status"
+ ]
+}

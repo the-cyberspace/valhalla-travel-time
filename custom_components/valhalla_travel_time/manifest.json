@@ -1,0 +1,14 @@
+{
+  "domain": "valhalla_travel_time",
+  "name": "Valhalla Travel Time",
+  "codeowners": ["@the-cyberspace"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/the-cyberspace/valhalla-travel-time",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/the-cyberspace/valhalla-travel-time/issues",
+  "quality_scale": "silver",
+  "requirements": [],
+  "version": "0.1.0"
+}

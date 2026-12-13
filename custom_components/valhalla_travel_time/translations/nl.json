@@ -1,0 +1,140 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Je Valhalla-server",
+        "description": "Vul het adres in van een Valhalla-routeserver die je zelf draait, bijvoorbeeld `{example_url}`. Er is bewust geen standaardserver: openbare demoservers zijn niet bedoeld om automatisch op te vragen.",
+        "data": {
+          "url": "Server-URL"
+        },
+        "data_description": {
+          "url": "Basis-URL van de Valhalla-HTTP-dienst, zonder /route."
+        }
+      },
+      "route": {
+        "title": "Route",
+        "description": "Kies het vertrekpunt en de bestemming. Kies per punt een entiteit (zone, persoon, apparaattracker of een sensor met latitude/longitude) of typ coördinaten als `breedtegraad,lengtegraad`.",
+        "data": {
+          "name": "Naam",
+          "origin_entity": "Entiteit vertrekpunt",
+          "origin_coordinates": "Coördinaten vertrekpunt",
+          "destination_entity": "Entiteit bestemming",
+          "destination_coordinates": "Coördinaten bestemming",
+          "costing": "Vervoerswijze"
+        },
+        "data_description": {
+          "name": "Naam van het apparaat en het begin van de sensornamen.",
+          "origin_entity": "Leeg laten als je coördinaten invult.",
+          "origin_coordinates": "Bijvoorbeeld 52.0907,5.1214. Leeg laten als je een entiteit kiest.",
+          "destination_entity": "Leeg laten als je coördinaten invult.",
+          "destination_coordinates": "Bijvoorbeeld 52.1561,5.3878. Leeg laten als je een entiteit kiest.",
+          "costing": "Valhalla-kostenmodel voor de route."
+        }
+      },
+      "reconfigure": {
+        "title": "Valhalla-server wijzigen",
+        "description": "Vul het nieuwe adres van je Valhalla-server in.",
+        "data": {
+          "url": "Server-URL"
+        },
+        "data_description": {
+          "url": "Basis-URL van de Valhalla-HTTP-dienst, zonder /route."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Geen Valhalla-server bereikbaar op dit adres.",
+      "unknown": "Onverwachte fout, zie het logboek.",
+      "location_missing": "Kies een entiteit of vul coördinaten in.",
+      "entity_and_coordinates": "Kies een entiteit of vul coördinaten in, niet allebei.",
+      "invalid_coordinates": "Gebruik breedtegraad,lengtegraad, bijvoorbeeld 52.0907,5.1214.",
+      "no_location": "De gekozen entiteit heeft op dit moment geen locatie.",
+      "no_route": "De server vond geen route tussen deze punten (buiten de kaartdata of niet bereikbaar met deze vervoerswijze)."
+    },
+    "abort": {
+      "already_configured": "Deze route is al ingesteld.",
+      "reconfigure_successful": "Het serveradres is gewijzigd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Route-opties",
+        "data": {
+          "costing": "Vervoerswijze",
+          "update_minutes": "Bijwerkinterval"
+        },
+        "data_description": {
+          "costing": "Valhalla-kostenmodel voor de route.",
+          "update_minutes": "Minuten tussen twee routeberekeningen (minstens 5)."
+        }
+      }
+    }
+  },
+  "selector": {
+    "costing": {
+      "options": {
+        "auto": "Auto",
+        "bicycle": "Fiets",
+        "pedestrian": "Lopen"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "duration": {
+        "name": "Reistijd"
+      },
+      "distance": {
+        "name": "Afstand"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Geen route ontvangen van de Valhalla-server: {error}"
+    },
+    "no_route": {
+      "message": "De Valhalla-server vond geen route tussen de punten."
+    },
+    "entity_not_found": {
+      "message": "Entiteit {name} bestaat niet."
+    },
+    "no_location": {
+      "message": "{name} heeft op dit moment geen locatie."
+    },
+    "invalid_coordinates": {
+      "message": "De coördinaten van het punt ({name}) zijn ongeldig."
+    },
+    "entry_not_found": {
+      "message": "Deze Valhalla-reistijdvermelding bestaat niet."
+    },
+    "entry_not_loaded": {
+      "message": "Deze Valhalla-reistijdvermelding is niet geladen."
+    }
+  },
+  "services": {
+    "get_travel_times": {
+      "name": "Reistijd opvragen",
+      "description": "Berekent één route op de Valhalla-server van een ingestelde vermelding en geeft reistijd en afstand terug.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Vermelding",
+          "description": "De Valhalla-reistijdvermelding waarvan de server wordt gebruikt."
+        },
+        "origin": {
+          "name": "Vertrekpunt",
+          "description": "Entiteit-ID (zone, persoon, apparaattracker, sensor) of coördinaten als breedtegraad,lengtegraad."
+        },
+        "destination": {
+          "name": "Bestemming",
+          "description": "Entiteit-ID (zone, persoon, apparaattracker, sensor) of coördinaten als breedtegraad,lengtegraad."
+        },
+        "costing": {
+          "name": "Vervoerswijze",
+          "description": "Vervoerswijze voor deze berekening; standaard die van de vermelding."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "entity": {
+    "sensor": {
+      "duration": {
+        "default": "mdi:timer-outline"
+      },
+      "distance": {
+        "default": "mdi:map-marker-distance"
+      }
+    }
+  },
+  "services": {
+    "get_travel_times": {
+      "service": "mdi:routes-clock"
+    }
+  }
+}

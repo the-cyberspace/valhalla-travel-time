@@ -1,0 +1,26 @@
+get_travel_times:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: valhalla_travel_time
+    origin:
+      required: true
+      example: "zone.home"
+      selector:
+        text:
+    destination:
+      required: true
+      example: "52.0907,5.1214"
+      selector:
+        text:
+    costing:
+      required: false
+      selector:
+        select:
+          translation_key: costing
+          options:
+            - auto
+            - bicycle
+            - pedestrian

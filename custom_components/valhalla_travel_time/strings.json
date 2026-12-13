@@ -1,0 +1,140 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Your Valhalla server",
+        "description": "Enter the address of a Valhalla routing server that you run yourself, for example `{example_url}`. The integration has no default server on purpose: public demo servers are not meant for automatic polling.",
+        "data": {
+          "url": "Server URL"
+        },
+        "data_description": {
+          "url": "Base URL of the Valhalla HTTP service, without /route."
+        }
+      },
+      "route": {
+        "title": "Route",
+        "description": "Choose the origin and destination. For each one, pick an entity (zone, person, device tracker or a sensor with latitude/longitude) or type coordinates as `latitude,longitude`.",
+        "data": {
+          "name": "Name",
+          "origin_entity": "Origin entity",
+          "origin_coordinates": "Origin coordinates",
+          "destination_entity": "Destination entity",
+          "destination_coordinates": "Destination coordinates",
+          "costing": "Travel mode"
+        },
+        "data_description": {
+          "name": "Name of the device and the start of the sensor names.",
+          "origin_entity": "Leave empty when you enter coordinates.",
+          "origin_coordinates": "For example 52.0907,5.1214. Leave empty when you pick an entity.",
+          "destination_entity": "Leave empty when you enter coordinates.",
+          "destination_coordinates": "For example 52.1561,5.3878. Leave empty when you pick an entity.",
+          "costing": "Valhalla costing model used for the route."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the Valhalla server",
+        "description": "Enter the new address of your Valhalla server.",
+        "data": {
+          "url": "Server URL"
+        },
+        "data_description": {
+          "url": "Base URL of the Valhalla HTTP service, without /route."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach a Valhalla server at this address.",
+      "unknown": "Unexpected error, see the log.",
+      "location_missing": "Pick an entity or enter coordinates.",
+      "entity_and_coordinates": "Pick an entity or enter coordinates, not both.",
+      "invalid_coordinates": "Use latitude,longitude, for example 52.0907,5.1214.",
+      "no_location": "The chosen entity has no location right now.",
+      "no_route": "The server found no route between these locations (outside the map data or not reachable with this travel mode)."
+    },
+    "abort": {
+      "already_configured": "This route is already set up.",
+      "reconfigure_successful": "The server address was changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Route options",
+        "data": {
+          "costing": "Travel mode",
+          "update_minutes": "Update interval"
+        },
+        "data_description": {
+          "costing": "Valhalla costing model used for the route.",
+          "update_minutes": "Minutes between two route calculations (at least 5)."
+        }
+      }
+    }
+  },
+  "selector": {
+    "costing": {
+      "options": {
+        "auto": "Car",
+        "bicycle": "Bicycle",
+        "pedestrian": "Walking"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "duration": {
+        "name": "Travel time"
+      },
+      "distance": {
+        "name": "Distance"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Could not get a route from the Valhalla server: {error}"
+    },
+    "no_route": {
+      "message": "The Valhalla server found no route between the locations."
+    },
+    "entity_not_found": {
+      "message": "Entity {name} does not exist."
+    },
+    "no_location": {
+      "message": "{name} has no location right now."
+    },
+    "invalid_coordinates": {
+      "message": "The coordinates of the {name} are not valid."
+    },
+    "entry_not_found": {
+      "message": "This Valhalla travel time entry does not exist."
+    },
+    "entry_not_loaded": {
+      "message": "This Valhalla travel time entry is not loaded."
+    }
+  },
+  "services": {
+    "get_travel_times": {
+      "name": "Get travel time",
+      "description": "Calculates one route on the Valhalla server of a configured entry and returns the travel time and distance.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Entry",
+          "description": "The Valhalla travel time entry whose server is used."
+        },
+        "origin": {
+          "name": "Origin",
+          "description": "Entity ID (zone, person, device tracker, sensor) or coordinates as latitude,longitude."
+        },
+        "destination": {
+          "name": "Destination",
+          "description": "Entity ID (zone, person, device tracker, sensor) or coordinates as latitude,longitude."
+        },
+        "costing": {
+          "name": "Travel mode",
+          "description": "Travel mode for this calculation; default is the mode of the entry."
+        }
+      }
+    }
+  }
+}
