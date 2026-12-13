@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.1 (2026-12-13)
+
+- German and French translations, next to English and Dutch.
+- English and Dutch texts reviewed: Home Assistant terminology ("config
+  entry", "configuratie-item"), clearer field descriptions.
+- Error messages for invalid coordinates now name the origin or the
+  destination in the user's language instead of an English word.
+- Test that checks all translations for missing or extra keys and for
+  matching placeholders.
+- README: supported languages, how to contribute a translation, and a short
+  Dutch section.
+
 ## 0.1.0 (2026-12-13)
 
 First release.

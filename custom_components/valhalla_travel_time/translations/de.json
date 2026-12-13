@@ -1,0 +1,143 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dein Valhalla-Server",
+        "description": "Gib die Adresse eines Valhalla-Routing-Servers ein, den du selbst betreibst, zum Beispiel `{example_url}`. Es gibt bewusst keinen Standardserver: Öffentliche Demo-Server sind nicht für automatische Abfragen gedacht.",
+        "data": {
+          "url": "Server-URL"
+        },
+        "data_description": {
+          "url": "Basis-URL des Valhalla-HTTP-Dienstes, ohne /route."
+        }
+      },
+      "route": {
+        "title": "Route",
+        "description": "Wähle Start und Ziel. Wähle jeweils eine Entität (Zone, Person, Geräte-Tracker oder einen Sensor mit Breiten- und Längengrad) oder gib Koordinaten als `Breitengrad,Längengrad` ein.",
+        "data": {
+          "name": "Name",
+          "origin_entity": "Start-Entität",
+          "origin_coordinates": "Start-Koordinaten",
+          "destination_entity": "Ziel-Entität",
+          "destination_coordinates": "Ziel-Koordinaten",
+          "costing": "Verkehrsmittel"
+        },
+        "data_description": {
+          "name": "Name des Geräts; die Sensornamen beginnen damit.",
+          "origin_entity": "Leer lassen, wenn du Koordinaten eingibst.",
+          "origin_coordinates": "Zum Beispiel 52.0907,5.1214. Leer lassen, wenn du eine Entität wählst.",
+          "destination_entity": "Leer lassen, wenn du Koordinaten eingibst.",
+          "destination_coordinates": "Zum Beispiel 52.1561,5.3878. Leer lassen, wenn du eine Entität wählst.",
+          "costing": "Valhalla-Kostenmodell, mit dem die Route berechnet wird."
+        }
+      },
+      "reconfigure": {
+        "title": "Valhalla-Server ändern",
+        "description": "Gib die neue Adresse deines Valhalla-Servers ein.",
+        "data": {
+          "url": "Server-URL"
+        },
+        "data_description": {
+          "url": "Basis-URL des Valhalla-HTTP-Dienstes, ohne /route."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unter dieser Adresse ist kein Valhalla-Server erreichbar.",
+      "unknown": "Unerwarteter Fehler, siehe Protokolle.",
+      "location_missing": "Wähle eine Entität oder gib Koordinaten ein.",
+      "entity_and_coordinates": "Wähle eine Entität oder gib Koordinaten ein, nicht beides.",
+      "invalid_coordinates": "Verwende Breitengrad,Längengrad, zum Beispiel 52.0907,5.1214.",
+      "no_location": "Die gewählte Entität hat gerade keinen Standort.",
+      "no_route": "Der Server hat keine Route zwischen diesen Orten gefunden (außerhalb der Kartendaten oder mit diesem Verkehrsmittel nicht erreichbar)."
+    },
+    "abort": {
+      "already_configured": "Diese Route ist bereits eingerichtet.",
+      "reconfigure_successful": "Die Serveradresse wurde geändert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Routenoptionen",
+        "data": {
+          "costing": "Verkehrsmittel",
+          "update_minutes": "Aktualisierungsintervall"
+        },
+        "data_description": {
+          "costing": "Valhalla-Kostenmodell, mit dem die Route berechnet wird.",
+          "update_minutes": "Minuten zwischen zwei Routenberechnungen (mindestens 5)."
+        }
+      }
+    }
+  },
+  "selector": {
+    "costing": {
+      "options": {
+        "auto": "Auto",
+        "bicycle": "Fahrrad",
+        "pedestrian": "Zu Fuß"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "duration": {
+        "name": "Reisezeit"
+      },
+      "distance": {
+        "name": "Entfernung"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Vom Valhalla-Server konnte keine Route abgerufen werden: {error}"
+    },
+    "no_route": {
+      "message": "Der Valhalla-Server hat keine Route zwischen den Orten gefunden."
+    },
+    "entity_not_found": {
+      "message": "Die Entität {name} existiert nicht."
+    },
+    "no_location": {
+      "message": "{name} hat gerade keinen Standort."
+    },
+    "invalid_origin_coordinates": {
+      "message": "Die Koordinaten des Starts sind ungültig."
+    },
+    "invalid_destination_coordinates": {
+      "message": "Die Koordinaten des Ziels sind ungültig."
+    },
+    "entry_not_found": {
+      "message": "Dieser Konfigurationseintrag von Valhalla Travel Time existiert nicht."
+    },
+    "entry_not_loaded": {
+      "message": "Dieser Konfigurationseintrag von Valhalla Travel Time ist nicht geladen."
+    }
+  },
+  "services": {
+    "get_travel_times": {
+      "name": "Reisezeit abrufen",
+      "description": "Berechnet eine Route auf dem Valhalla-Server eines eingerichteten Eintrags und gibt Reisezeit und Entfernung zurück.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Konfigurationseintrag",
+          "description": "Der Konfigurationseintrag von Valhalla Travel Time, dessen Server verwendet wird."
+        },
+        "origin": {
+          "name": "Start",
+          "description": "Entitäts-ID (Zone, Person, Geräte-Tracker oder Sensor) oder Koordinaten als Breitengrad,Längengrad."
+        },
+        "destination": {
+          "name": "Ziel",
+          "description": "Entitäts-ID (Zone, Person, Geräte-Tracker oder Sensor) oder Koordinaten als Breitengrad,Längengrad."
+        },
+        "costing": {
+          "name": "Verkehrsmittel",
+          "description": "Verkehrsmittel für diese Berechnung. Standardmäßig das Verkehrsmittel des Eintrags."
+        }
+      }
+    }
+  }
+}

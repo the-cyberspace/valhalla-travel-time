@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Je Valhalla-server",
-        "description": "Vul het adres in van een Valhalla-routeserver die je zelf draait, bijvoorbeeld `{example_url}`. Er is bewust geen standaardserver: openbare demoservers zijn niet bedoeld om automatisch op te vragen.",
+        "description": "Vul het adres in van een Valhalla-routeserver die je zelf draait, bijvoorbeeld `{example_url}`. Er is bewust geen standaardserver: openbare demoservers zijn niet bedoeld om automatisch te bevragen.",
         "data": {
           "url": "Server-URL"
         },
@@ -13,7 +13,7 @@
       },
       "route": {
         "title": "Route",
-        "description": "Kies het vertrekpunt en de bestemming. Kies per punt een entiteit (zone, persoon, apparaattracker of een sensor met latitude/longitude) of typ coördinaten als `breedtegraad,lengtegraad`.",
+        "description": "Kies het vertrekpunt en de bestemming. Kies per punt een entiteit (zone, persoon, apparaattracker of een sensor met breedte- en lengtegraad) of vul coördinaten in als `breedtegraad,lengtegraad`.",
         "data": {
           "name": "Naam",
           "origin_entity": "Entiteit vertrekpunt",
@@ -23,12 +23,12 @@
           "costing": "Vervoerswijze"
         },
         "data_description": {
-          "name": "Naam van het apparaat en het begin van de sensornamen.",
-          "origin_entity": "Leeg laten als je coördinaten invult.",
-          "origin_coordinates": "Bijvoorbeeld 52.0907,5.1214. Leeg laten als je een entiteit kiest.",
-          "destination_entity": "Leeg laten als je coördinaten invult.",
-          "destination_coordinates": "Bijvoorbeeld 52.1561,5.3878. Leeg laten als je een entiteit kiest.",
-          "costing": "Valhalla-kostenmodel voor de route."
+          "name": "Naam van het apparaat; de sensornamen beginnen hiermee.",
+          "origin_entity": "Laat leeg als je coördinaten invult.",
+          "origin_coordinates": "Bijvoorbeeld 52.0907,5.1214. Laat leeg als je een entiteit kiest.",
+          "destination_entity": "Laat leeg als je coördinaten invult.",
+          "destination_coordinates": "Bijvoorbeeld 52.1561,5.3878. Laat leeg als je een entiteit kiest.",
+          "costing": "Valhalla-kostenmodel waarmee de route wordt berekend."
         }
       },
       "reconfigure": {
@@ -44,15 +44,15 @@
     },
     "error": {
       "cannot_connect": "Geen Valhalla-server bereikbaar op dit adres.",
-      "unknown": "Onverwachte fout, zie het logboek.",
+      "unknown": "Onverwachte fout, zie de logboeken.",
       "location_missing": "Kies een entiteit of vul coördinaten in.",
       "entity_and_coordinates": "Kies een entiteit of vul coördinaten in, niet allebei.",
       "invalid_coordinates": "Gebruik breedtegraad,lengtegraad, bijvoorbeeld 52.0907,5.1214.",
       "no_location": "De gekozen entiteit heeft op dit moment geen locatie.",
-      "no_route": "De server vond geen route tussen deze punten (buiten de kaartdata of niet bereikbaar met deze vervoerswijze)."
+      "no_route": "De server vond geen route tussen deze punten (buiten de kaartgegevens, of niet bereikbaar met deze vervoerswijze)."
     },
     "abort": {
-      "already_configured": "Deze route is al ingesteld.",
+      "already_configured": "Deze route is al geconfigureerd.",
       "reconfigure_successful": "Het serveradres is gewijzigd."
     }
   },
@@ -62,11 +62,11 @@
         "title": "Route-opties",
         "data": {
           "costing": "Vervoerswijze",
-          "update_minutes": "Bijwerkinterval"
+          "update_minutes": "Update-interval"
         },
         "data_description": {
-          "costing": "Valhalla-kostenmodel voor de route.",
-          "update_minutes": "Minuten tussen twee routeberekeningen (minstens 5)."
+          "costing": "Valhalla-kostenmodel waarmee de route wordt berekend.",
+          "update_minutes": "Minuten tussen twee routeberekeningen (minimaal 5)."
         }
       }
     }
@@ -103,36 +103,39 @@
     "no_location": {
       "message": "{name} heeft op dit moment geen locatie."
     },
-    "invalid_coordinates": {
-      "message": "De coördinaten van het punt ({name}) zijn ongeldig."
+    "invalid_origin_coordinates": {
+      "message": "De coördinaten van het vertrekpunt zijn ongeldig."
+    },
+    "invalid_destination_coordinates": {
+      "message": "De coördinaten van de bestemming zijn ongeldig."
     },
     "entry_not_found": {
-      "message": "Deze Valhalla-reistijdvermelding bestaat niet."
+      "message": "Dit configuratie-item van Valhalla Travel Time bestaat niet."
     },
     "entry_not_loaded": {
-      "message": "Deze Valhalla-reistijdvermelding is niet geladen."
+      "message": "Dit configuratie-item van Valhalla Travel Time is niet geladen."
     }
   },
   "services": {
     "get_travel_times": {
       "name": "Reistijd opvragen",
-      "description": "Berekent één route op de Valhalla-server van een ingestelde vermelding en geeft reistijd en afstand terug.",
+      "description": "Berekent één route op de Valhalla-server van een geconfigureerd item en geeft de reistijd en afstand terug.",
       "fields": {
         "config_entry_id": {
-          "name": "Vermelding",
-          "description": "De Valhalla-reistijdvermelding waarvan de server wordt gebruikt."
+          "name": "Configuratie-item",
+          "description": "Het configuratie-item van Valhalla Travel Time waarvan de server wordt gebruikt."
         },
         "origin": {
           "name": "Vertrekpunt",
-          "description": "Entiteit-ID (zone, persoon, apparaattracker, sensor) of coördinaten als breedtegraad,lengtegraad."
+          "description": "Entiteit-ID (zone, persoon, apparaattracker of sensor) of coördinaten als breedtegraad,lengtegraad."
         },
         "destination": {
           "name": "Bestemming",
-          "description": "Entiteit-ID (zone, persoon, apparaattracker, sensor) of coördinaten als breedtegraad,lengtegraad."
+          "description": "Entiteit-ID (zone, persoon, apparaattracker of sensor) of coördinaten als breedtegraad,lengtegraad."
         },
         "costing": {
           "name": "Vervoerswijze",
-          "description": "Vervoerswijze voor deze berekening; standaard die van de vermelding."
+          "description": "Vervoerswijze voor deze berekening. Standaard die van het item."
         }
       }
     }

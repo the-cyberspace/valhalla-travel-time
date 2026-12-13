@@ -1,0 +1,143 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Votre serveur Valhalla",
+        "description": "Saisissez l'adresse d'un serveur de calcul d'itinéraires Valhalla que vous hébergez vous-même, par exemple `{example_url}`. Il n'y a volontairement aucun serveur par défaut : les serveurs de démonstration publics ne sont pas prévus pour des interrogations automatiques.",
+        "data": {
+          "url": "URL du serveur"
+        },
+        "data_description": {
+          "url": "URL de base du service HTTP Valhalla, sans /route."
+        }
+      },
+      "route": {
+        "title": "Itinéraire",
+        "description": "Choisissez le point de départ et la destination. Pour chacun, sélectionnez une entité (zone, personne, dispositif de suivi ou capteur avec latitude et longitude) ou saisissez des coordonnées sous la forme `latitude,longitude`.",
+        "data": {
+          "name": "Nom",
+          "origin_entity": "Entité de départ",
+          "origin_coordinates": "Coordonnées de départ",
+          "destination_entity": "Entité de destination",
+          "destination_coordinates": "Coordonnées de destination",
+          "costing": "Mode de déplacement"
+        },
+        "data_description": {
+          "name": "Nom de l'appareil ; les noms des capteurs commencent par celui-ci.",
+          "origin_entity": "Laissez vide si vous saisissez des coordonnées.",
+          "origin_coordinates": "Par exemple 52.0907,5.1214. Laissez vide si vous sélectionnez une entité.",
+          "destination_entity": "Laissez vide si vous saisissez des coordonnées.",
+          "destination_coordinates": "Par exemple 52.1561,5.3878. Laissez vide si vous sélectionnez une entité.",
+          "costing": "Modèle de coût Valhalla utilisé pour calculer l'itinéraire."
+        }
+      },
+      "reconfigure": {
+        "title": "Modifier le serveur Valhalla",
+        "description": "Saisissez la nouvelle adresse de votre serveur Valhalla.",
+        "data": {
+          "url": "URL du serveur"
+        },
+        "data_description": {
+          "url": "URL de base du service HTTP Valhalla, sans /route."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Aucun serveur Valhalla n'est joignable à cette adresse.",
+      "unknown": "Erreur inattendue, consultez les journaux.",
+      "location_missing": "Sélectionnez une entité ou saisissez des coordonnées.",
+      "entity_and_coordinates": "Sélectionnez une entité ou saisissez des coordonnées, pas les deux.",
+      "invalid_coordinates": "Utilisez latitude,longitude, par exemple 52.0907,5.1214.",
+      "no_location": "L'entité sélectionnée n'a pas de position pour le moment.",
+      "no_route": "Le serveur n'a trouvé aucun itinéraire entre ces lieux (hors des données cartographiques, ou inaccessible avec ce mode de déplacement)."
+    },
+    "abort": {
+      "already_configured": "Cet itinéraire est déjà configuré.",
+      "reconfigure_successful": "L'adresse du serveur a été modifiée."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options de l'itinéraire",
+        "data": {
+          "costing": "Mode de déplacement",
+          "update_minutes": "Intervalle de mise à jour"
+        },
+        "data_description": {
+          "costing": "Modèle de coût Valhalla utilisé pour calculer l'itinéraire.",
+          "update_minutes": "Minutes entre deux calculs d'itinéraire (minimum 5)."
+        }
+      }
+    }
+  },
+  "selector": {
+    "costing": {
+      "options": {
+        "auto": "Voiture",
+        "bicycle": "Vélo",
+        "pedestrian": "À pied"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "duration": {
+        "name": "Temps de trajet"
+      },
+      "distance": {
+        "name": "Distance"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Impossible d'obtenir un itinéraire du serveur Valhalla : {error}"
+    },
+    "no_route": {
+      "message": "Le serveur Valhalla n'a trouvé aucun itinéraire entre les lieux."
+    },
+    "entity_not_found": {
+      "message": "L'entité {name} n'existe pas."
+    },
+    "no_location": {
+      "message": "{name} n'a pas de position pour le moment."
+    },
+    "invalid_origin_coordinates": {
+      "message": "Les coordonnées du point de départ ne sont pas valides."
+    },
+    "invalid_destination_coordinates": {
+      "message": "Les coordonnées de la destination ne sont pas valides."
+    },
+    "entry_not_found": {
+      "message": "Cette entrée de configuration Valhalla Travel Time n'existe pas."
+    },
+    "entry_not_loaded": {
+      "message": "Cette entrée de configuration Valhalla Travel Time n'est pas chargée."
+    }
+  },
+  "services": {
+    "get_travel_times": {
+      "name": "Obtenir le temps de trajet",
+      "description": "Calcule un itinéraire sur le serveur Valhalla d'une entrée configurée et renvoie le temps de trajet et la distance.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Entrée de configuration",
+          "description": "L'entrée de configuration Valhalla Travel Time dont le serveur est utilisé."
+        },
+        "origin": {
+          "name": "Départ",
+          "description": "ID d'entité (zone, personne, dispositif de suivi ou capteur) ou coordonnées sous la forme latitude,longitude."
+        },
+        "destination": {
+          "name": "Destination",
+          "description": "ID d'entité (zone, personne, dispositif de suivi ou capteur) ou coordonnées sous la forme latitude,longitude."
+        },
+        "costing": {
+          "name": "Mode de déplacement",
+          "description": "Mode de déplacement pour ce calcul. Par défaut, celui de l'entrée."
+        }
+      }
+    }
+  }
+}

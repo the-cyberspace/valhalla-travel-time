@@ -86,5 +86,5 @@ def resolve_end(
         return resolve_entity(hass, data[entity])
     parsed = parse_coordinates(data.get(coords) or "")
     if parsed is None:
-        raise LocationError("invalid_coordinates", which)
+        raise LocationError(f"invalid_{which}_coordinates", which)
     return parsed

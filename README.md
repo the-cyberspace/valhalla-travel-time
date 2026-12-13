@@ -191,6 +191,41 @@ no geocoding service, no telemetry.
 2. Uninstall the integration in the Marketplace (or delete
    `custom_components/valhalla_travel_time`) and restart Home Assistant.
 
+## Languages
+
+The configuration dialogs, entity names, options, action and error messages
+are available in **English**, **Dutch (Nederlands)**, **German (Deutsch)** and
+**French (Français)**. Home Assistant picks the language of your user profile;
+other languages fall back to English.
+
+### Contributing a translation
+
+Translations live in
+[`custom_components/valhalla_travel_time/translations/`](custom_components/valhalla_travel_time/translations/).
+To add or improve a language:
+
+1. Copy `en.json` to `<language code>.json` (for example `es.json`), or edit
+   the existing file.
+2. Translate the values only. Keep every key and every placeholder such as
+   `{name}` or `{example_url}` exactly as in English.
+3. Follow the wording of Home Assistant itself in that language (for German
+   the informal "du", for French "vous").
+4. Run `pytest tests/test_translations.py`: it fails on missing or extra keys
+   and on changed placeholders. Add the new code to `LANGUAGES` in that test.
+5. Open a pull request.
+
+## Nederlands
+
+Valhalla Travel Time maakt sensoren voor reistijd en afstand die je **eigen
+Valhalla-routeserver** berekent: met de auto, de fiets of te voet, tussen zones,
+personen, apparaattrackers of vaste coördinaten. Er is geen clouddienst en geen
+API-sleutel nodig, en er is bewust geen standaardserver ingesteld: draai
+Valhalla zelf. Installeren gaat via **Instellingen → Marketplace → Aangepaste
+repositories** of door de map `custom_components/valhalla_travel_time` handmatig
+te kopiëren. Alle schermen en meldingen zijn in het Nederlands vertaald. Vragen
+of fouten kun je melden via de
+[issues](https://github.com/the-cyberspace/valhalla-travel-time/issues).
+
 ## Data and attribution
 
 Routes are calculated from OpenStreetMap data:
