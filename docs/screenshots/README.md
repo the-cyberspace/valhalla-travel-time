@@ -30,8 +30,8 @@ Style, the same in all repositories of the-cyberspace:
 
 - Copy `custom_components/valhalla_travel_time` to `<config>/custom_components/` and restart.
 - Start the stand-in Valhalla server inside the test instance: `python3 docs/screenshots/mock_valhalla.py`
-  (listens on 127.0.0.1:8132; it returns route values that were computed with a real Valhalla server and
+  (listens on localhost:8132; it returns route values that were computed with a real Valhalla server and
   OpenStreetMap data for this route).
-- Add two entries with server URL `http://127.0.0.1:8132`, origin `52.0894,5.1100` (Utrecht Centraal) and
+- Add two entries with server URL `http://localhost:8132`, origin `52.0894,5.1100` (Utrecht Centraal) and
   destination `52.1532,5.3736` (Amersfoort Centraal): "Utrecht Centraal → Amersfoort by bike" (bicycle) and
   "Utrecht Centraal → Amersfoort by car" (car).

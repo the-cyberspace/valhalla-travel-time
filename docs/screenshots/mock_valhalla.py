@@ -1,4 +1,4 @@
-"""Stand-in Valhalla server for the README images (test instance only): /status and /route on 127.0.0.1:8132.
+"""Stand-in Valhalla server for the README images (test instance only): /status and /route on localhost:8132.
 
 It always returns the same route values. They were computed on 13 December 2026 with a real Valhalla server and
 OpenStreetMap data for Utrecht Centraal -> Amersfoort Centraal (bicycle and car).
@@ -50,4 +50,4 @@ class H(BaseHTTPRequestHandler):
         pass
 
 
-ThreadingHTTPServer(("127.0.0.1", 8132), H).serve_forever()
+ThreadingHTTPServer(("localhost", 8132), H).serve_forever()

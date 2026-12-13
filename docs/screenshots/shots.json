@@ -21,7 +21,7 @@
       "kind": "flow",
       "alt": "Setup dialog for a route: name, origin and destination as an entity or as coordinates, and the travel mode",
       "flow": {"domain": "valhalla_travel_time", "actions": [
-        {"data": {"url": "http://127.0.0.1:8132"}, "submit": true},
+        {"data": {"url": "http://localhost:8132"}, "submit": true},
         {"data": {"name": "Utrecht Centraal → Amersfoort", "origin_coordinates": "52.0894, 5.1100", "destination_coordinates": "52.1532, 5.3736", "costing": "bicycle"}}
       ]}
     }
