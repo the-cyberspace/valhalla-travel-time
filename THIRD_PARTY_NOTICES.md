@@ -24,7 +24,7 @@ the user provides:
 
 ## Brand icon
 
-`custom_components/valhalla_travel_time/brand/icon*.png` and `docs/icon.svg`
+`custom_components/valhalla_travel_time/brand/*icon*.png` and `assets/icon-*.svg`
 are an original drawing made for this project (MIT). They do not use the
 Valhalla or OpenStreetMap logos.
 

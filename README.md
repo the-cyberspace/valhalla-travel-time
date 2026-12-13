@@ -1,5 +1,10 @@
 # Valhalla Travel Time
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/valhalla_travel_time/brand/dark_icon.png">
+  <img src="custom_components/valhalla_travel_time/brand/icon.png" alt="Valhalla Travel Time icon: a clock and a route from a start point to a destination" width="96">
+</picture>
+
 Travel time and distance sensors for Home Assistant, calculated by **your own
 [Valhalla](https://github.com/valhalla/valhalla) routing server**. Car, bicycle
 and walking routes between zones, people, device trackers or fixed coordinates,
@@ -11,8 +16,6 @@ without a cloud service and without an API key.
 > e.V. for the OpenStreetMap community, are run by volunteers, allow at most
 > one request per second and ask that their address is **not hardcoded** into
 > apps. Do not point this integration at them.
-
-![Brand icon](custom_components/valhalla_travel_time/brand/icon.png)
 
 ## What you can do with it
 
@@ -84,6 +87,9 @@ Screenshots from a clean Home Assistant 2026.12 test instance, with public demo 
 *The integration page, with the integration's own icon.*
 
 ## Installation
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=valhalla-travel-time&category=integration)
+[![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=valhalla_travel_time)
 
 ### Marketplace (custom repository)
 

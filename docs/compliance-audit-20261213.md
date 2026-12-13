@@ -25,7 +25,7 @@ Legend: **OK** = compliant · **OPEN** = not done yet · **n/a** = not applicabl
 | OSI licence without restrictions on commercial use | https://www.hacs.xyz/docs/publish/include/ | OK — `LICENSE` MIT |
 | Valhalla licence | https://github.com/valhalla/valhalla/blob/master/COPYING ("The MIT License (MIT) … Copyright (c) 2018 Valhalla contributors, Copyright (c) 2015-2017 Mapillary AB, Mapzen") | OK — no Valhalla code is bundled; only HTTP calls to `/status` and `/route`. Mentioned in THIRD_PARTY_NOTICES. |
 | Python dependencies | `manifest.json` `requirements: []` | OK — only aiohttp from HA core (dependency-transparency) |
-| Brand icon | own drawing (`docs/icon.svg`) | OK — no Valhalla or OSM logo used |
+| Brand icon | own drawing (`assets/icon-light.svg`, `assets/icon-dark.svg`) | OK — no Valhalla or OSM logo used |
 | Test fixtures | own Valhalla 3.9.3, route between two public points (Utrecht → Amersfoort), shortened | OK — derived from OSM, credited with ODbL attribution |
 
 ## 2. OpenStreetMap data (ODbL)
