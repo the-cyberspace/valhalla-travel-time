@@ -17,6 +17,24 @@ without a cloud service and without an API key.
 > one request per second and ask that their address is **not hardcoded** into
 > apps. Do not point this integration at them.
 
+## Installation
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=valhalla-travel-time&category=integration)
+[![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=valhalla_travel_time)
+
+### Marketplace (custom repository)
+
+1. Open **Settings → Marketplace**, open the menu and choose **Custom
+   repositories**.
+2. Add `https://github.com/the-cyberspace/valhalla-travel-time` with type
+   **Integration**.
+3. Install **Valhalla Travel Time** and restart Home Assistant.
+
+### Manual
+
+Copy `custom_components/valhalla_travel_time` into the
+`custom_components` folder of your Home Assistant configuration and restart.
+
 ## What you can do with it
 
 - Get a phone notification when the drive to work takes longer than usual, so you leave on time.
@@ -85,24 +103,6 @@ Screenshots from a clean Home Assistant 2026.12 test instance, with public demo 
 </picture>
 
 *The integration page, with the integration's own icon.*
-
-## Installation
-
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=valhalla-travel-time&category=integration)
-[![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=valhalla_travel_time)
-
-### Marketplace (custom repository)
-
-1. Open **Settings → Marketplace**, open the menu and choose **Custom
-   repositories**.
-2. Add `https://github.com/the-cyberspace/valhalla-travel-time` with type
-   **Integration**.
-3. Install **Valhalla Travel Time** and restart Home Assistant.
-
-### Manual
-
-Copy `custom_components/valhalla_travel_time` into the
-`custom_components` folder of your Home Assistant configuration and restart.
 
 ## Configuration
 
