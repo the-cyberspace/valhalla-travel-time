@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 (2026-12-13)
+
+- Manifest: `categories` set (`vehicles_transport`), so the Marketplace and the integrations page can
+  group the integration. No functional changes.
+
 ## 0.1.1 (2026-12-13)
 
 - German and French translations, next to English and Dutch.
