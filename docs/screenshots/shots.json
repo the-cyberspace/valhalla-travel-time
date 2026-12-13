@@ -6,13 +6,46 @@
       "card": {
         "type": "vertical-stack",
         "cards": [
-          {"type": "heading", "heading": "Utrecht Centraal → Amersfoort Centraal", "icon": "mdi:map-marker-path"},
-          {"type": "grid", "columns": 2, "square": false, "cards": [
-            {"type": "tile", "entity": "sensor.utrecht_centraal_amersfoort_by_bike_travel_time", "name": "By bike", "icon": "mdi:bike", "color": "green"},
-            {"type": "tile", "entity": "sensor.utrecht_centraal_amersfoort_by_car_travel_time", "name": "By car", "icon": "mdi:car", "color": "blue"},
-            {"type": "tile", "entity": "sensor.utrecht_centraal_amersfoort_by_bike_distance", "name": "Bike route", "icon": "mdi:map-marker-distance", "color": "green"},
-            {"type": "tile", "entity": "sensor.utrecht_centraal_amersfoort_by_car_distance", "name": "Car route", "icon": "mdi:map-marker-distance", "color": "blue"}
-          ]}
+          {
+            "type": "heading",
+            "heading": "Utrecht Centraal → Amersfoort Centraal",
+            "icon": "mdi:map-marker-path"
+          },
+          {
+            "type": "grid",
+            "columns": 2,
+            "square": false,
+            "cards": [
+              {
+                "type": "tile",
+                "entity": "sensor.utrecht_centraal_amersfoort_by_bike_travel_time",
+                "name": "By bike",
+                "icon": "mdi:bike",
+                "color": "green"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.utrecht_centraal_amersfoort_by_car_travel_time",
+                "name": "By car",
+                "icon": "mdi:car",
+                "color": "blue"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.utrecht_centraal_amersfoort_by_bike_distance",
+                "name": "Bike route",
+                "icon": "mdi:map-marker-distance",
+                "color": "green"
+              },
+              {
+                "type": "tile",
+                "entity": "sensor.utrecht_centraal_amersfoort_by_car_distance",
+                "name": "Car route",
+                "icon": "mdi:map-marker-distance",
+                "color": "blue"
+              }
+            ]
+          }
         ]
       }
     },
@@ -20,10 +53,32 @@
       "name": "setup-route",
       "kind": "flow",
       "alt": "Setup dialog for a route: name, origin and destination as an entity or as coordinates, and the travel mode",
-      "flow": {"domain": "valhalla_travel_time", "actions": [
-        {"data": {"url": "http://localhost:8132"}, "submit": true},
-        {"data": {"name": "Utrecht Centraal → Amersfoort", "origin_coordinates": "52.0894, 5.1100", "destination_coordinates": "52.1532, 5.3736", "costing": "bicycle"}}
-      ]}
+      "flow": {
+        "domain": "valhalla_travel_time",
+        "actions": [
+          {
+            "data": {
+              "url": "http://localhost:8132"
+            },
+            "submit": true
+          },
+          {
+            "data": {
+              "name": "Utrecht Centraal → Amersfoort",
+              "origin_coordinates": "52.0894, 5.1100",
+              "destination_coordinates": "52.1532, 5.3736",
+              "costing": "bicycle"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "integration-page",
+      "kind": "page",
+      "path": "config/integrations/integration/valhalla_travel_time",
+      "max_height": 630,
+      "alt": "The Valhalla Travel Time integration page in Home Assistant with its icon and two demo routes (Utrecht Centraal to Amersfoort by bike and by car)"
     }
   ]
 }

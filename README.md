@@ -72,6 +72,17 @@ that wait until somebody is within ten minutes of home.
   OpenStreetMap extract of your country. Expect a few GB of disk space and
   some time to build the routing tiles.
 
+## How it looks in Home Assistant
+
+Screenshots from a clean Home Assistant 2026.12 test instance, with public demo locations only.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/integration-page-dark.png">
+  <img alt="The Valhalla Travel Time integration page in Home Assistant with its icon and two demo routes (Utrecht Centraal to Amersfoort by bike and by car)" src="docs/images/integration-page-light.png" width="720">
+</picture>
+
+*The integration page, with the integration's own icon.*
+
 ## Installation
 
 ### Marketplace (custom repository)
