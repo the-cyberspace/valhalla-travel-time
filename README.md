@@ -14,6 +14,29 @@ without a cloud service and without an API key.
 
 ![Brand icon](custom_components/valhalla_travel_time/brand/icon.png)
 
+## What you can do with it
+
+- Get a phone notification when the drive to work takes longer than usual, so you leave on time.
+- Compare bike and car time for the same trip on your dashboard and pick the faster one.
+- Show how long the walk to the bus stop or station takes from wherever you are right now.
+
+![Dashboard with travel time by bike and by car from Utrecht Centraal to Amersfoort, as tile cards and an entities card](docs/images/travel-time-card.png)
+
+*Example dashboard: two routes between Utrecht Centraal and Amersfoort station (bicycle and car), shown with
+standard tile and entities cards. The numbers come from a test server.*
+
+Minimal example: a template sensor that tells you which mode is faster.
+
+```yaml
+template:
+  - sensor:
+      - name: "Fastest to Amersfoort"
+        state: >
+          {% set bike = states('sensor.utrecht_centraal_to_amersfoort_travel_time') | float(0) %}
+          {% set car = states('sensor.utrecht_centraal_to_amersfoort_by_car_travel_time') | float(0) %}
+          {{ 'bike' if bike <= car else 'car' }}
+```
+
 ## What you get
 
 Each configured route becomes one service device with two sensors:
