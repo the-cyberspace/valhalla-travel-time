@@ -20,7 +20,17 @@ without a cloud service and without an API key.
 - Compare bike and car time for the same trip on your dashboard and pick the faster one.
 - Show how long the walk to the bus stop or station takes from wherever you are right now.
 
-![Dashboard with travel time by bike and by car from Utrecht Centraal to Amersfoort, as tile cards and an entities card](docs/images/travel-time-card.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/travel-time-cards-dark.png">
+  <img alt="Tile cards with the travel time and distance by bike and by car from Utrecht Centraal to Amersfoort Centraal" src="docs/images/travel-time-cards-light.png">
+</picture>
+
+Each route is one entry: a name, the origin and destination (an entity or coordinates) and the travel mode.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-route-dark.png">
+  <img alt="Setup dialog for a route: name, origin and destination as an entity or as coordinates, and the travel mode" src="docs/images/setup-route-light.png" width="480">
+</picture>
 
 *Example dashboard: two routes between Utrecht Centraal and Amersfoort station (bicycle and car), shown with
 standard tile and entities cards. The numbers come from a test server.*

@@ -1,0 +1,29 @@
+{
+  "shots": [
+    {
+      "name": "travel-time-cards",
+      "alt": "Tile cards with the travel time and distance by bike and by car from Utrecht Centraal to Amersfoort Centraal",
+      "card": {
+        "type": "vertical-stack",
+        "cards": [
+          {"type": "heading", "heading": "Utrecht Centraal → Amersfoort Centraal", "icon": "mdi:map-marker-path"},
+          {"type": "grid", "columns": 2, "square": false, "cards": [
+            {"type": "tile", "entity": "sensor.utrecht_centraal_amersfoort_by_bike_travel_time", "name": "By bike", "icon": "mdi:bike", "color": "green"},
+            {"type": "tile", "entity": "sensor.utrecht_centraal_amersfoort_by_car_travel_time", "name": "By car", "icon": "mdi:car", "color": "blue"},
+            {"type": "tile", "entity": "sensor.utrecht_centraal_amersfoort_by_bike_distance", "name": "Bike route", "icon": "mdi:map-marker-distance", "color": "green"},
+            {"type": "tile", "entity": "sensor.utrecht_centraal_amersfoort_by_car_distance", "name": "Car route", "icon": "mdi:map-marker-distance", "color": "blue"}
+          ]}
+        ]
+      }
+    },
+    {
+      "name": "setup-route",
+      "kind": "flow",
+      "alt": "Setup dialog for a route: name, origin and destination as an entity or as coordinates, and the travel mode",
+      "flow": {"domain": "valhalla_travel_time", "actions": [
+        {"data": {"url": "http://127.0.0.1:8132"}, "submit": true},
+        {"data": {"name": "Utrecht Centraal → Amersfoort", "origin_coordinates": "52.0894, 5.1100", "destination_coordinates": "52.1532, 5.3736", "costing": "bicycle"}}
+      ]}
+    }
+  ]
+}
