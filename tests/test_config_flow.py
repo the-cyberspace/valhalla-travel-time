@@ -262,3 +262,53 @@ async def test_destination_entity_is_supported(
         {"lat": 52.1, "lon": 5.2},
         {"lat": 52.1561, "lon": 5.3878},
     ]
+
+
+@pytest.mark.parametrize(
+    "bad_url",
+    [
+        "not a url",
+        "valhalla.local:8002",
+        "ftp://valhalla.local",
+        "http://",
+        "http://valhalla.local:99999",
+        "http://valhalla.local:port",
+        "http://valhalla local:8002",
+        "   ",
+    ],
+)
+async def test_user_step_invalid_url(
+    hass: HomeAssistant, aioclient_mock, bad_url: str
+) -> None:
+    """A text that is not an http(s) URL gives invalid_url, without a request."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_URL: bad_url}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "user"
+    assert result["errors"] == {CONF_URL: "invalid_url"}
+    assert aioclient_mock.call_count == 0
+
+    aioclient_mock.get(f"{URL}/status", json=load("status.json"))
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_URL: URL}
+    )
+    assert result["step_id"] == "route"
+
+
+async def test_reconfigure_invalid_url(
+    hass: HomeAssistant, aioclient_mock, mock_entry
+) -> None:
+    """Reconfigure checks the URL too and keeps the old one on an error."""
+    old = mock_entry.data[CONF_URL]
+    result = await mock_entry.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_URL: "not a url"}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {CONF_URL: "invalid_url"}
+    assert aioclient_mock.call_count == 0
+    assert mock_entry.data[CONF_URL] == old

@@ -1,7 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.1.4 (2026-12-14)
 
+- Fix: a server address that is not a URL (for example `not a url`) gave the misleading error "Could not reach a
+  Valhalla server". The setup and **Reconfigure** now check the address first and show the new error `invalid_url`
+  ("Enter a full web address that starts with http or https …") at the URL field, without sending a request. Only
+  `http` and `https` addresses with a host name or IP address and a valid port are accepted. The error is translated
+  in English, Dutch, German and French. (The options only hold the travel mode and the update interval; the server
+  address is changed with Reconfigure.)
+- Tests for the URL check in the setup, in Reconfigure, and for `is_valid_url` itself.
 - README: status and statistics badges, the main screenshot and a short "See it in action" gallery at the top.
   Documentation only.
 

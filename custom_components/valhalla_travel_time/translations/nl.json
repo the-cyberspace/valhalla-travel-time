@@ -44,6 +44,7 @@
     },
     "error": {
       "cannot_connect": "Geen Valhalla-server bereikbaar op dit adres.",
+      "invalid_url": "Vul een volledig webadres in dat begint met http of https, bijvoorbeeld {example_url}.",
       "unknown": "Onverwachte fout, zie de logboeken.",
       "location_missing": "Kies een entiteit of vul coördinaten in.",
       "entity_and_coordinates": "Kies een entiteit of vul coördinaten in, niet allebei.",

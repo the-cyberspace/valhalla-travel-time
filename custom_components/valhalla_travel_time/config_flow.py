@@ -34,6 +34,7 @@ from .api import (
     ValhallaClient,
     ValhallaConnectionError,
     ValhallaNoRouteError,
+    is_valid_url,
     normalize_url,
 )
 from .const import (
@@ -149,10 +150,13 @@ class ValhallaConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             url = normalize_url(user_input[CONF_URL])
-            if not (error := await _test_server(self.hass, url)):
+            if not is_valid_url(url):
+                errors[CONF_URL] = "invalid_url"
+            elif not (error := await _test_server(self.hass, url)):
                 self._url = url
                 return await self.async_step_route()
-            errors["base"] = error
+            else:
+                errors["base"] = error
         return self.async_show_form(
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(URL_SCHEMA, user_input),
@@ -209,17 +213,21 @@ class ValhallaConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             url = normalize_url(user_input[CONF_URL])
-            if not (error := await _test_server(self.hass, url)):
+            if not is_valid_url(url):
+                errors[CONF_URL] = "invalid_url"
+            elif not (error := await _test_server(self.hass, url)):
                 return self.async_update_reload_and_abort(
                     entry, data_updates={CONF_URL: url}
                 )
-            errors["base"] = error
+            else:
+                errors["base"] = error
         return self.async_show_form(
             step_id="reconfigure",
             data_schema=self.add_suggested_values_to_schema(
                 URL_SCHEMA, user_input or {CONF_URL: entry.data[CONF_URL]}
             ),
             errors=errors,
+            description_placeholders={"example_url": EXAMPLE_URL},
         )
 
 

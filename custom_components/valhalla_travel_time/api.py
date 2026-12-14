@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 from dataclasses import dataclass
 from typing import Any
+from urllib.parse import urlsplit
 
 import aiohttp
 
@@ -37,6 +38,21 @@ class Route:
 def normalize_url(url: str) -> str:
     """Strip whitespace and trailing slashes from a server URL."""
     return url.strip().rstrip("/")
+
+
+def is_valid_url(url: str) -> bool:
+    """Return True for an http(s) URL with a host, such as http://valhalla.local:8002."""
+    try:
+        parts = urlsplit(normalize_url(url))
+        port = parts.port  # raises ValueError for a port that is not a number
+    except ValueError:
+        return False
+    return (
+        parts.scheme in ("http", "https")
+        and bool(parts.hostname)
+        and " " not in parts.netloc
+        and (port is None or 0 < port < 65536)
+    )
 
 
 class ValhallaClient:

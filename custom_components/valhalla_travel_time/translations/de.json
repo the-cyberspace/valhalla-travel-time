@@ -44,6 +44,7 @@
     },
     "error": {
       "cannot_connect": "Unter dieser Adresse ist kein Valhalla-Server erreichbar.",
+      "invalid_url": "Gib eine vollständige Webadresse ein, die mit http oder https beginnt, zum Beispiel {example_url}.",
       "unknown": "Unerwarteter Fehler, siehe Protokolle.",
       "location_missing": "Wähle eine Entität oder gib Koordinaten ein.",
       "entity_and_coordinates": "Wähle eine Entität oder gib Koordinaten ein, nicht beides.",

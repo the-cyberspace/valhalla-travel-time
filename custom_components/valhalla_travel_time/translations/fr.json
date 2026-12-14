@@ -44,6 +44,7 @@
     },
     "error": {
       "cannot_connect": "Aucun serveur Valhalla n'est joignable à cette adresse.",
+      "invalid_url": "Saisissez une adresse web complète qui commence par http ou https, par exemple {example_url}.",
       "unknown": "Erreur inattendue, consultez les journaux.",
       "location_missing": "Sélectionnez une entité ou saisissez des coordonnées.",
       "entity_and_coordinates": "Sélectionnez une entité ou saisissez des coordonnées, pas les deux.",
