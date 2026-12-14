@@ -5,6 +5,38 @@
   <img src="custom_components/valhalla_travel_time/brand/icon.png" alt="Valhalla Travel Time icon: a clock and a route from a start point to a destination" width="96">
 </picture>
 
+<!-- Marketplace badge: change it to [![Marketplace: available](https://img.shields.io/badge/Marketplace-available-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=valhalla-travel-time&category=integration) once hacs/default pull request 16337 is merged. -->
+[![Marketplace: pending approval](https://img.shields.io/badge/Marketplace-pending%20approval-orange)](https://github.com/hacs/default/pull/16337)
+[![Latest release](https://img.shields.io/github/v/release/the-cyberspace/valhalla-travel-time?label=release)](https://github.com/the-cyberspace/valhalla-travel-time/releases/latest)
+[![Minimum Home Assistant version (from hacs.json)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthe-cyberspace%2Fvalhalla-travel-time%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&prefix=%E2%89%A5%20&color=41BDF5&logo=homeassistant&logoColor=white)](https://github.com/the-cyberspace/valhalla-travel-time/blob/main/hacs.json)
+[![Validate workflow status](https://img.shields.io/github/actions/workflow/status/the-cyberspace/valhalla-travel-time/validate.yml?branch=main&label=validate)](https://github.com/the-cyberspace/valhalla-travel-time/actions/workflows/validate.yml)
+[![Licence](https://img.shields.io/github/license/the-cyberspace/valhalla-travel-time?label=licence)](https://github.com/the-cyberspace/valhalla-travel-time/blob/main/LICENSE)
+
+[![GitHub stars](https://img.shields.io/github/stars/the-cyberspace/valhalla-travel-time?style=flat&label=stars)](https://github.com/the-cyberspace/valhalla-travel-time/stargazers)
+[![Downloads of all releases](https://img.shields.io/github/downloads/the-cyberspace/valhalla-travel-time/total?label=downloads)](https://github.com/the-cyberspace/valhalla-travel-time/releases)
+[![Last commit](https://img.shields.io/github/last-commit/the-cyberspace/valhalla-travel-time?label=last%20commit)](https://github.com/the-cyberspace/valhalla-travel-time/commits/main)
+[![Open issues](https://img.shields.io/github/issues/the-cyberspace/valhalla-travel-time?label=open%20issues)](https://github.com/the-cyberspace/valhalla-travel-time/issues)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/travel-time-cards-dark.png">
+  <img alt="Tile cards with the travel time and distance by bike and by car from Utrecht Centraal to Amersfoort Centraal" src="docs/images/travel-time-cards-light.png">
+</picture>
+
+*Example dashboard: two routes between Utrecht Centraal and Amersfoort station (bicycle and car), shown with
+standard tile and entities cards. The numbers come from a test server.*
+
+**See it in action.** Screenshots from a clean Home Assistant 2026.12 test instance, with public demo locations
+only. Each route is one entry: a name, the origin and destination (an entity or coordinates) and the travel mode.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-route-dark.png">
+  <img alt="Setup dialog for a route: name, origin and destination as an entity or as coordinates, and the travel mode" src="docs/images/setup-route-light.png" width="230">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/integration-page-dark.png">
+  <img alt="The Valhalla Travel Time integration page in Home Assistant with its icon and two demo routes (Utrecht Centraal to Amersfoort by bike and by car)" src="docs/images/integration-page-light.png" width="560">
+</picture>
+
 Travel time and distance sensors for Home Assistant, calculated by **your own
 [Valhalla](https://github.com/valhalla/valhalla) routing server**. Car, bicycle
 and walking routes between zones, people, device trackers or fixed coordinates,
@@ -40,21 +72,6 @@ Copy `custom_components/valhalla_travel_time` into the
 - Get a phone notification when the drive to work takes longer than usual, so you leave on time.
 - Compare bike and car time for the same trip on your dashboard and pick the faster one.
 - Show how long the walk to the bus stop or station takes from wherever you are right now.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/travel-time-cards-dark.png">
-  <img alt="Tile cards with the travel time and distance by bike and by car from Utrecht Centraal to Amersfoort Centraal" src="docs/images/travel-time-cards-light.png">
-</picture>
-
-Each route is one entry: a name, the origin and destination (an entity or coordinates) and the travel mode.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-route-dark.png">
-  <img alt="Setup dialog for a route: name, origin and destination as an entity or as coordinates, and the travel mode" src="docs/images/setup-route-light.png" width="480">
-</picture>
-
-*Example dashboard: two routes between Utrecht Centraal and Amersfoort station (bicycle and car), shown with
-standard tile and entities cards. The numbers come from a test server.*
 
 Minimal example: a template sensor that tells you which mode is faster.
 
@@ -92,17 +109,6 @@ that wait until somebody is within ten minutes of home.
   for example the `ghcr.io/valhalla/valhalla-scripted` image with an
   OpenStreetMap extract of your country. Expect a few GB of disk space and
   some time to build the routing tiles.
-
-## How it looks in Home Assistant
-
-Screenshots from a clean Home Assistant 2026.12 test instance, with public demo locations only.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/integration-page-dark.png">
-  <img alt="The Valhalla Travel Time integration page in Home Assistant with its icon and two demo routes (Utrecht Centraal to Amersfoort by bike and by car)" src="docs/images/integration-page-light.png" width="720">
-</picture>
-
-*The integration page, with the integration's own icon.*
 
 ## Configuration
 
