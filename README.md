@@ -54,13 +54,14 @@ without a cloud service and without an API key.
 [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=valhalla-travel-time&category=integration)
 [![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=valhalla_travel_time)
 
-### Marketplace (custom repository)
+### Home Assistant Marketplace
 
-1. Open **Settings → Marketplace**, open the menu and choose **Custom
-   repositories**.
-2. Add `https://github.com/the-cyberspace/valhalla-travel-time` with type
-   **Integration**.
-3. Install **Valhalla Travel Time** and restart Home Assistant.
+1. Open **Settings → Marketplace**, search for **Valhalla Travel Time** and install it.
+   Until it is listed in the Marketplace catalog, add it from its link: select **Add from link** (top
+   right), paste `https://github.com/the-cyberspace/valhalla-travel-time` and select **Add**. The type is detected automatically. Adding from a
+   link asks you to connect a GitHub account to the Marketplace first (you enter a one-time code on GitHub).
+   The first time you open the Marketplace, it asks you to confirm that you understand the risks of community content.
+2. Restart Home Assistant.
 
 ### Manual
 
