@@ -272,6 +272,12 @@ The sensors carry this attribution in their `attribution` attribute.
 Valhalla is MIT licensed. This integration does not include Valhalla code or
 OSM data; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+## Support this project
+
+⭐ If this project is useful to you, please give it a star on GitHub. It helps other Home Assistant users find it,
+and it keeps me motivated to keep improving it. Bug reports, ideas and pull requests are just as
+welcome: open an issue or a discussion.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
