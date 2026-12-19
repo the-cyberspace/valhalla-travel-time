@@ -260,7 +260,6 @@ To add or improve a language:
    and on changed placeholders. Add the new code to `LANGUAGES` in that test.
 5. Open a pull request.
 
-
 ### Nederlands
 
 Valhalla Travel Time maakt sensoren voor reistijd en afstand die je **eigen
