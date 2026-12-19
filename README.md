@@ -50,6 +50,15 @@ without a cloud service and without an API key.
 
 ## Installation
 
+### Requirements
+
+- Home Assistant 2026.12 or newer.
+- A running Valhalla server reachable from Home Assistant, with map data that
+  covers your routes. The Valhalla project documents how to run it with Docker,
+  for example the `ghcr.io/valhalla/valhalla-scripted` image with an
+  OpenStreetMap extract of your country. Expect a few GB of disk space and
+  some time to build the routing tiles.
+
 [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=valhalla-travel-time&category=integration)
 [![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=valhalla_travel_time)
 
@@ -101,16 +110,7 @@ Use cases: "time to leave" notifications, comparing bike and car time for a
 trip, showing the walking time to the station on a dashboard, or automations
 that wait until somebody is within ten minutes of home.
 
-## Requirements
-
-- Home Assistant 2026.12 or newer.
-- A running Valhalla server reachable from Home Assistant, with map data that
-  covers your routes. The Valhalla project documents how to run it with Docker,
-  for example the `ghcr.io/valhalla/valhalla-scripted` image with an
-  OpenStreetMap extract of your country. Expect a few GB of disk space and
-  some time to build the routing tiles.
-
-## Configuration
+## Setup
 
 **Settings → Devices & services → Add integration → Valhalla Travel Time.**
 
@@ -187,7 +187,7 @@ actions:
       message: "Travel time to work is now {{ states('sensor.work_travel_time') }} min."
 ```
 
-## How data is updated
+## How the data is updated
 
 A coordinator asks your Valhalla server for one route per entry every update
 interval (default 10 minutes, minimum 5). Each request is about 1–2 kB. The
@@ -195,6 +195,19 @@ origin and destination are read from Home Assistant at that moment, so a
 moving person or tracker is followed. Requests carry the User-Agent
 `HomeAssistant-ValhallaTravelTime/<version>`. Nothing is sent anywhere else:
 no geocoding service, no telemetry.
+
+## Data sources and attribution
+
+Routes are calculated from OpenStreetMap data:
+**© OpenStreetMap contributors**, available under the
+[Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/)
+— see [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright).
+Errors in the map can be reported and fixed at
+[openstreetmap.org/fixthemap](https://www.openstreetmap.org/fixthemap).
+The sensors carry this attribution in their `attribution` attribute.
+
+Valhalla is MIT licensed. This integration does not include Valhalla code or
+OSM data; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Known limitations
 
@@ -247,7 +260,8 @@ To add or improve a language:
    and on changed placeholders. Add the new code to `LANGUAGES` in that test.
 5. Open a pull request.
 
-## Nederlands
+
+### Nederlands
 
 Valhalla Travel Time maakt sensoren voor reistijd en afstand die je **eigen
 Valhalla-routeserver** berekent: met de auto, de fiets of te voet, tussen zones,
@@ -259,25 +273,12 @@ te kopiëren. Alle schermen en meldingen zijn in het Nederlands vertaald. Vragen
 of fouten kun je melden via de
 [issues](https://github.com/the-cyberspace/valhalla-travel-time/issues).
 
-## Data and attribution
-
-Routes are calculated from OpenStreetMap data:
-**© OpenStreetMap contributors**, available under the
-[Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/)
-— see [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright).
-Errors in the map can be reported and fixed at
-[openstreetmap.org/fixthemap](https://www.openstreetmap.org/fixthemap).
-The sensors carry this attribution in their `attribution` attribute.
-
-Valhalla is MIT licensed. This integration does not include Valhalla code or
-OSM data; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
 ## Support this project
 
 ⭐ If this project is useful to you, please give it a star on GitHub. It helps other Home Assistant users find it,
 and it keeps me motivated to keep improving it. Bug reports, ideas and pull requests are just as
 welcome: open an issue or a discussion.
 
-## License
+## Licence
 
 MIT, see [LICENSE](LICENSE).
