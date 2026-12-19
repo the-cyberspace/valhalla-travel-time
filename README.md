@@ -5,8 +5,7 @@
   <img src="custom_components/valhalla_travel_time/brand/icon.png" alt="Valhalla Travel Time icon: a clock and a route from a start point to a destination" width="96">
 </picture>
 
-<!-- Marketplace badge: change it to [![Marketplace: available](https://img.shields.io/badge/Marketplace-available-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=valhalla-travel-time&category=integration) once hacs/default pull request 16337 is merged. -->
-[![Marketplace: pending approval](https://img.shields.io/badge/Marketplace-pending%20approval-orange)](https://github.com/hacs/default/pull/16337)
+[![Marketplace: available](https://img.shields.io/badge/Marketplace-available-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=valhalla-travel-time&category=integration)
 [![Latest release](https://img.shields.io/github/v/release/the-cyberspace/valhalla-travel-time?label=release)](https://github.com/the-cyberspace/valhalla-travel-time/releases/latest)
 [![Minimum Home Assistant version (from hacs.json)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthe-cyberspace%2Fvalhalla-travel-time%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&prefix=%E2%89%A5%20&color=41BDF5&logo=homeassistant&logoColor=white)](https://github.com/the-cyberspace/valhalla-travel-time/blob/main/hacs.json)
 [![Validate workflow status](https://img.shields.io/github/actions/workflow/status/the-cyberspace/valhalla-travel-time/validate.yml?branch=main&label=validate)](https://github.com/the-cyberspace/valhalla-travel-time/actions/workflows/validate.yml)
