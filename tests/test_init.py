@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from datetime import timedelta
+import json
+from pathlib import Path
 
 import aiohttp
 from freezegun.api import FrozenDateTimeFactory
@@ -113,3 +115,25 @@ async def test_diagnostics_redacts_locations(
         "distance_km": 21.214,
     }
     assert diag["update_interval_s"] == 600
+
+
+@pytest.mark.usefixtures("zone_work")
+async def test_user_agent_uses_manifest_version(
+    hass: HomeAssistant, mock_server, mock_entry
+) -> None:
+    """The User-Agent carries the version from manifest.json, not a copy in code."""
+    manifest = json.loads(
+        (
+            Path(__file__).parents[1]
+            / "custom_components"
+            / "valhalla_travel_time"
+            / "manifest.json"
+        ).read_text()
+    )
+    assert await hass.config_entries.async_setup(mock_entry.entry_id)
+    await hass.async_block_till_done()
+    agents = {call[3]["User-Agent"] for call in mock_server.mock_calls}
+    assert agents == {
+        f"HomeAssistant-ValhallaTravelTime/{manifest['version']} "
+        "(+https://github.com/the-cyberspace/valhalla-travel-time)"
+    }

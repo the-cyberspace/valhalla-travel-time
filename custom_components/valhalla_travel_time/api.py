@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 import aiohttp
 
-from .const import REQUEST_TIMEOUT, USER_AGENT
+from .const import REQUEST_TIMEOUT
 
 # Valhalla error codes that mean "the server works, but there is no route".
 NO_ROUTE_ERROR_CODES = {170, 171, 442, 443}
@@ -58,10 +58,13 @@ def is_valid_url(url: str) -> bool:
 class ValhallaClient:
     """Talk to one Valhalla server."""
 
-    def __init__(self, session: aiohttp.ClientSession, url: str) -> None:
-        """Store the session and base URL."""
+    def __init__(
+        self, session: aiohttp.ClientSession, url: str, user_agent: str
+    ) -> None:
+        """Store the session, base URL and User-Agent header."""
         self._session = session
         self._url = normalize_url(url)
+        self._user_agent = user_agent
 
     async def _request(
         self, method: str, path: str, payload: dict[str, Any] | None = None
@@ -72,7 +75,7 @@ class ValhallaClient:
                     method,
                     f"{self._url}{path}",
                     json=payload,
-                    headers={"User-Agent": USER_AGENT},
+                    headers={"User-Agent": self._user_agent},
                 ) as resp:
                     status = resp.status
                     data = await resp.json(content_type=None)

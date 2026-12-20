@@ -7,7 +7,6 @@ import logging
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_URL
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import Route, ValhallaClient, ValhallaConnectionError, ValhallaNoRouteError
@@ -19,7 +18,7 @@ from .const import (
     DOMAIN,
     update_interval,
 )
-from .helpers import LocationError, resolve_end
+from .helpers import LocationError, async_create_client, resolve_end
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -42,8 +41,12 @@ class ValhallaCoordinator(DataUpdateCoordinator[Route]):
                 entry.options.get(CONF_UPDATE_MINUTES, DEFAULT_UPDATE_MINUTES)
             ),
         )
-        self.client = ValhallaClient(
-            async_get_clientsession(hass), entry.data[CONF_URL]
+        self.client: ValhallaClient
+
+    async def _async_setup(self) -> None:
+        """Create the client once, before the first refresh."""
+        self.client = await async_create_client(
+            self.hass, self.config_entry.data[CONF_URL]
         )
 
     @property

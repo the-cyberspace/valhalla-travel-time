@@ -6,7 +6,6 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "valhalla_travel_time"
-VERSION: Final = "0.1.0"
 
 CONF_ORIGIN_ENTITY: Final = "origin_entity"
 CONF_ORIGIN_COORDINATES: Final = "origin_coordinates"
@@ -26,8 +25,9 @@ MIN_UPDATE_MINUTES: Final = 5
 MAX_UPDATE_MINUTES: Final = 1440
 
 REQUEST_TIMEOUT: Final = 30
+# The version is filled in from manifest.json (see helpers.async_create_client).
 USER_AGENT: Final = (
-    f"HomeAssistant-ValhallaTravelTime/{VERSION} "
+    "HomeAssistant-ValhallaTravelTime/{version} "
     "(+https://github.com/the-cyberspace/valhalla-travel-time)"
 )
 ATTRIBUTION: Final = "Route data © OpenStreetMap contributors (ODbL)"

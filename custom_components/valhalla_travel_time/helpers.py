@@ -8,13 +8,28 @@ from typing import Any
 from homeassistant.const import ATTR_LATITUDE, ATTR_LONGITUDE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import location as location_helper
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.loader import async_get_integration
 
+from .api import ValhallaClient
 from .const import (
     CONF_DESTINATION_COORDINATES,
     CONF_DESTINATION_ENTITY,
     CONF_ORIGIN_COORDINATES,
     CONF_ORIGIN_ENTITY,
+    DOMAIN,
+    USER_AGENT,
 )
+
+
+async def async_create_client(hass: HomeAssistant, url: str) -> ValhallaClient:
+    """Return a client whose User-Agent carries the version from manifest.json."""
+    integration = await async_get_integration(hass, DOMAIN)
+    return ValhallaClient(
+        async_get_clientsession(hass),
+        url,
+        USER_AGENT.format(version=integration.version),
+    )
 
 
 class LocationError(Exception):

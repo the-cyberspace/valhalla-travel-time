@@ -15,7 +15,6 @@ from homeassistant.config_entries import (
 )
 from homeassistant.const import CONF_NAME, CONF_URL
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
     EntitySelector,
     EntitySelectorConfig,
@@ -31,7 +30,6 @@ from homeassistant.helpers.selector import (
 )
 
 from .api import (
-    ValhallaClient,
     ValhallaConnectionError,
     ValhallaNoRouteError,
     is_valid_url,
@@ -52,7 +50,12 @@ from .const import (
     MAX_UPDATE_MINUTES,
     MIN_UPDATE_MINUTES,
 )
-from .helpers import LocationError, parse_coordinates, resolve_end
+from .helpers import (
+    LocationError,
+    async_create_client,
+    parse_coordinates,
+    resolve_end,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -101,7 +104,7 @@ def route_schema(defaults: dict[str, Any]) -> vol.Schema:
 async def _test_server(hass: HomeAssistant, url: str) -> str | None:
     """Return an error key, or None when the server answers like Valhalla."""
     try:
-        await ValhallaClient(async_get_clientsession(hass), url).status()
+        await (await async_create_client(hass, url)).status()
     except ValhallaConnectionError as err:
         _LOGGER.debug("Valhalla server test failed: %s", err)
         return "cannot_connect"
@@ -184,9 +187,7 @@ class ValhallaConfigFlow(ConfigFlow, domain=DOMAIN):
                 try:
                     origin = resolve_end(self.hass, data, "origin")
                     destination = resolve_end(self.hass, data, "destination")
-                    client = ValhallaClient(
-                        async_get_clientsession(self.hass), self._url
-                    )
+                    client = await async_create_client(self.hass, self._url)
                     await client.route(origin, destination, data[CONF_COSTING])
                 except LocationError:
                     errors["base"] = "no_location"

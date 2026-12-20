@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5 (2026-12-20)
+
+- Fix: the User-Agent header that the integration sends to your Valhalla server said version 0.1.0, because the
+  version was also written in `const.py` and was not updated. The version now comes from `manifest.json` (read with
+  `async_get_integration`), so there is only one place to change it. Thanks to the Marketplace review for the tip.
+- Test that the User-Agent carries the version from `manifest.json`.
+- No other changes.
+
 ## 0.1.4 (2026-12-14)
 
 - Fix: a server address that is not a URL (for example `not a url`) gave the misleading error "Could not reach a
