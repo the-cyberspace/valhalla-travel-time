@@ -1,2 +1,5 @@
 pytest-homeassistant-custom-component
 pytest-cov
+# habluetooth 10 removed util.recover_adapter, which the test plugin still patches;
+# keep 9.x until the test package pins it (home-assistant/core#199302).
+habluetooth<10
